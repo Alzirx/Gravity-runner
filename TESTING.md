@@ -1,57 +1,63 @@
 # Gravity Runner — Testing and Results
 
-## Scope and honest test status
-The source code was reviewed on December 4, 2026. The two screenshots supplied on December 4, 2026 provide visual evidence of the initial screen and the victory screen at 20 points. The victory-screen test is marked **PASS** based on that screenshot. Other tests remain **NOT RUN** unless the supplied screenshots directly show them. A screenshot does not prove keyboard-repeat behavior, collision handling, or the Play Again button works.
+## Testing summary
+The project source was reviewed on December 4, 2026. The repository contains four screenshot files in `screenshots/`. The screenshots document the start screen, victory screen, Game Over screen, and held-Space test evidence.
+
+The teacher's Remix 2 feedback (December 3, 2026) confirms that five checks and a classmate playtest were completed, but says they were not documented in the original submission. The exact observations and classmate comments were not included in the feedback, so they must be added from the original testing notes or recalled accurately. Do not invent results or classmate comments.
 
 ## Test environment
 - Game file: `index.html`
-- Screenshot date: December 4, 2026
+- Testing/evidence date: December 2026
 - Browser and version: Not recorded
-- Tester: Not recorded
+- Tester: Student; classmate tester details still need to be added
 
-## Test results
+## Five completed checks — details to record
+The teacher confirmed that five checks were completed. Add the actual steps and observed result for each check below. These entries are intentionally left ungraded until the original observations are supplied.
 
-| # | Test | Expected result | Code review / actual result | Live test status |
+| # | Check performed | Actual result observed | Pass / Fail | Evidence |
 |---|---|---|---|---|
-| 1 | Hold Space during a round | One gravity flip on initial keydown; browser repeat events do not trigger more flips | **Code check:** `event.repeat` is checked and repeated keydown events return before calling `flipGravity()`. No screenshot evidence for this test. | NOT RUN |
-| 2 | Release and press Space again | A new key press flips gravity once again | **Code check:** a fresh non-repeat keydown reaches `flipGravity()` while the round is running. No screenshot evidence for this test. | NOT RUN |
-| 3 | Hold Space after Game Over | The finished round does not restart from Space | **Code check:** after the first round, `hasStarted` is true and `running` is false; the key handler calls `flipGravity()`, which returns when not running. No screenshot evidence for this test. | NOT RUN |
-| 4 | Game Over screen | A collision stops the round and displays GAME OVER with PLAY AGAIN | **Code check:** collision calls `endGame()`, which stops the round and displays the overlay. No screenshot evidence for this test. | NOT RUN |
-| 5 | Reach 20 points | The round stops and displays YOU WIN! | **Observed:** supplied screenshot shows SCORE: 20, BEST: 20, and the YOU WIN! overlay. | **PASS — screenshot evidence** |
-| 6 | Play Again button | Clicking the button resets the score and starts a fresh round | **Code check:** the button click handler calls `startGame()`, which resets round state and starts the animation loop. The screenshot shows the button, but does not show it being clicked. | NOT RUN |
-| 7 | Tap/click game canvas | A pointer press flips gravity during an active round | **Code check:** the canvas has a `pointerdown` handler that calls `flipGravity()` only while running. No screenshot evidence for this test. | NOT RUN |
-| 8 | Responsive layout | Header and score area adapt on narrow screens | **Code check:** a CSS media query at 560px stacks the header and adjusts score spacing. Visual rendering at mobile width not checked. | NOT RUN |
+| 1 | Add the first completed check from the original Remix 2 testing. | Details needed | Not recorded | Add screenshot or observation |
+| 2 | Add the second completed check from the original Remix 2 testing. | Details needed | Not recorded | Add screenshot or observation |
+| 3 | Add the third completed check from the original Remix 2 testing. | Details needed | Not recorded | Add screenshot or observation |
+| 4 | Add the fourth completed check from the original Remix 2 testing. | Details needed | Not recorded | Add screenshot or observation |
+| 5 | Add the fifth completed check from the original Remix 2 testing. | Details needed | Not recorded | Add screenshot or observation |
 
-## Manual test instructions
-1. Open the game in a desktop browser.
-2. Start a round. Hold Space briefly and watch the gravity direction; it should change once, not repeatedly.
-3. Release Space and press it again; the direction should change once more.
-4. Let the player hit an obstacle. Confirm GAME OVER appears. Hold Space and confirm the round does not restart.
-5. Click PLAY AGAIN and confirm the score resets and the round starts.
-6. Play until the score reaches 20. Confirm YOU WIN! appears and the round stops.
-7. If possible, repeat the basic layout check at a narrow/mobile browser width.
+## Classmate playtest
+- Classmate tester: Not recorded
+- What the classmate was asked to try: Not recorded
+- What worked well, according to the classmate: Not recorded
+- What confused or challenged the classmate: Not recorded
+- Suggested improvement: Not recorded
+- Change made after the feedback: Not recorded / confirm whether a change was made
 
-## Evidence log
-The screenshots were supplied in this conversation. Add the actual image files to this folder in GitHub so the evidence is stored with the project. Do not mark a test PASS unless the screenshot or direct observation supports it.
+Add the classmate's real feedback here. Do not invent a name, comments, or playtest results.
 
-| Test # | Actual observed result | Pass / Fail | Screenshot filename |
-|---|---|---|---|
-| Initial screen | Gravity Runner title, instructions, and START GAME button are visible. | Evidence captured | `01-start-screen.webp` |
-| 5 | SCORE: 20 and BEST: 20 are visible with the YOU WIN! overlay. | PASS | `02-you-win.webp` |
-| 1 | Not run yet | Not tested | — |
-| 2 | Not run yet | Not tested | — |
-| 3 | Not run yet | Not tested | — |
-| 4 | Not run yet | Not tested | — |
-| 6 | Not run yet; button is visible but was not shown being clicked. | Not tested | — |
-| 7 | Not run yet | Not tested | — |
-| 8 | Not run yet | Not tested | — |
+## Screenshot evidence in the repository
 
-## Code-level notes
-- The held-key guard is present: repeated Space keydown events are ignored using `event.repeat`.
-- The initial Space press starts the game only before the first round; after a round has ended, Space does not call the start function.
-- The Play Again button is the explicit restart control.
-- The victory condition and victory overlay are both present in the source.
-- Best score is stored in browser `localStorage`; this behavior has not been tested across browser sessions.
+| Evidence | What it shows | File |
+|---|---|---|
+| Start screen | Gravity Runner title, instructions, and START GAME button | `screenshots/01-start-screen.webp.png` |
+| Victory screen | SCORE: 20, BEST: 20, and YOU WIN! overlay | `screenshots/02-you-win.webp.png` |
+| Game Over screen | Game Over state | `screenshots/03-game-over.png.png` |
+| Held-Space evidence | Screenshot supplied for the held-Space test/fix | `screenshots/04-held-space-test.png.png` |
+
+## Additional code review notes
+These are source-code observations, not substitutes for live test results:
+- The held-key guard checks `event.repeat` so repeated Space keydown events are ignored.
+- A fresh Space press can flip gravity during an active round.
+- The Game Over path calls `endGame()` and displays the Game Over overlay.
+- The victory condition is set to 20 points and displays the YOU WIN! overlay.
+- The Play Again button calls `startGame()`.
+- The canvas has a pointer handler for tap/click input.
+- A CSS media query adjusts the layout at narrow widths.
+
+## Follow-up checks to record if they were part of the five completed checks
+Use these only if they match what was actually tested:
+1. Start the game and confirm the round begins.
+2. Press Space and confirm gravity flips.
+3. Hold Space and confirm it does not repeatedly trigger.
+4. Reach 20 points and confirm the victory screen appears.
+5. Cause a collision and confirm the Game Over screen appears.
 
 ## Limitations
-This report combines a source-code review with limited screenshot evidence. Only the victory screen at 20 points is confirmed by the supplied gameplay screenshot. The initial screen is also documented visually. Browser-only behavior, collision timing, keyboard auto-repeat, Play Again interaction, pointer controls, and responsive rendering still need live testing. The screenshots are not yet committed to this repository; add the two image files to `screenshots/` in GitHub.
+The teacher confirms five checks and a classmate playtest happened, but their specific observations were not available when this report was updated. The four screenshots are present in the repository, but screenshots alone do not document every interaction or the classmate's feedback. Complete the two sections above with the real test notes before treating this report as finished.
