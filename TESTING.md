@@ -1,70 +1,56 @@
 # Gravity Runner — Testing and Results
 
-## Purpose
-This document records the manual test for the held-Space keyboard fix and the game's main end conditions.
+## Scope and honest test status
+The source code was reviewed on December 4, 2026. This review confirms that the expected handlers, conditions, and screen text exist in `index.html`. It does **not** count as a live browser test. No browser interaction or real gameplay session was executed during this review, so gameplay tests below remain **NOT RUN** until someone tests them in a browser.
 
 ## Test environment
-- Game: Gravity Runner
-- File: `index.html`
-- Browser: Record the browser and version used when testing.
-- Date tested: Record the date of the actual test.
+- Game file: `index.html`
+- Source review date: December 4, 2026
+- Browser and version: Not recorded — live test not yet performed
+- Tester: Fill in after running the tests
 
-## Test 1 — Holding Space does not repeat the action
-1. Open the game in the browser.
-2. Start a round.
-3. Press and keep holding the Space key.
-4. Watch the gravity indicator and player.
-5. Keep holding Space briefly and check that keyboard auto-repeat does not repeatedly trigger the action.
-6. Release Space, then press it once again.
+## Test results
 
-**Expected result:** The initial key press triggers one gravity flip. Repeated keydown events while the key remains held are ignored. Releasing and pressing Space again triggers another flip.
+| # | Test | Expected result | Code review / actual result | Live test status |
+|---|---|---|---|---|
+| 1 | Hold Space during a round | One gravity flip on initial keydown; browser repeat events do not trigger more flips | **Code check:** `event.repeat` is checked and repeated keydown events return before calling `flipGravity()`. Live behavior not observed. | NOT RUN |
+| 2 | Release and press Space again | A new key press flips gravity once again | **Code check:** a fresh non-repeat keydown reaches `flipGravity()` while the round is running. Live behavior not observed. | NOT RUN |
+| 3 | Hold Space after Game Over | The finished round does not restart from Space | **Code check:** after the first round, `hasStarted` is true and `running` is false; the key handler calls `flipGravity()`, which returns when not running. Live behavior not observed. | NOT RUN |
+| 4 | Game Over screen | A collision stops the round and displays GAME OVER with PLAY AGAIN | **Code check:** collision calls `endGame()`, which stops the round and displays the overlay. Live behavior not observed. | NOT RUN |
+| 5 | Reach 20 points | The round stops and displays YOU WIN! | **Code check:** `WIN_SCORE` is 20; reaching the target calls `winGame()`, which stops the round and displays YOU WIN!. Live behavior not observed. | NOT RUN |
+| 6 | Play Again button | Clicking the button resets the score and starts a fresh round | **Code check:** the button click handler calls `startGame()`, which resets round state and starts the animation loop. Live behavior not observed. | NOT RUN |
+| 7 | Tap/click game canvas | A pointer press flips gravity during an active round | **Code check:** the canvas has a `pointerdown` handler that calls `flipGravity()` only while running. Live behavior not observed. | NOT RUN |
+| 8 | Responsive layout | Header and score area adapt on narrow screens | **Code check:** a CSS media query at 560px stacks the header and adjusts score spacing. Visual rendering not checked. | NOT RUN |
 
-**Actual result:** Complete after running the test: ____________________
+## Manual test instructions
+1. Open the game in a desktop browser.
+2. Start a round. Hold Space briefly and watch the gravity direction; it should change once, not repeatedly.
+3. Release Space and press it again; the direction should change once more.
+4. Let the player hit an obstacle. Confirm GAME OVER appears. Hold Space and confirm the round does not restart.
+5. Click PLAY AGAIN and confirm the score resets and the round starts.
+6. Play until the score reaches 20. Confirm YOU WIN! appears and the round stops.
+7. If possible, repeat the basic layout check at a narrow/mobile browser width.
 
-**Status:** ☐ Pass  ☐ Fail
+## Evidence log
+Do not change a test to PASS until you have personally run it and observed the result. Record the actual browser, date, and result below.
 
-## Test 2 — Space does not restart a finished round
-1. Start a round and allow the player to collide with an obstacle.
-2. Confirm that the Game Over overlay appears.
-3. Press and hold Space.
-4. Check that the round does not restart from the held key.
-5. Use the Play Again button to start another round.
+| Test # | Actual observed result | Pass / Fail | Screenshot filename |
+|---|---|---|---|
+| 1 | Not run yet | Not tested | — |
+| 2 | Not run yet | Not tested | — |
+| 3 | Not run yet | Not tested | — |
+| 4 | Not run yet | Not tested | — |
+| 5 | Not run yet | Not tested | — |
+| 6 | Not run yet | Not tested | — |
+| 7 | Not run yet | Not tested | — |
+| 8 | Not run yet | Not tested | — |
 
-**Expected result:** Holding Space does not restart the finished round. The Play Again button starts a new round.
+## Code-level notes
+- The held-key guard is present: repeated Space keydown events are ignored using `event.repeat`.
+- The initial Space press starts the game only before the first round; after a round has ended, Space does not call the start function.
+- The Play Again button is the explicit restart control.
+- The victory condition and victory overlay are both present in the source.
+- Best score is stored in browser `localStorage`; this behavior has not been tested across browser sessions.
 
-**Actual result:** Complete after running the test: ____________________
-
-**Status:** ☐ Pass  ☐ Fail
-
-## Test 3 — Gravity controls still work
-1. Start a round.
-2. Press Space once and observe the gravity direction.
-3. Release Space and press it again.
-4. Confirm the player can switch between the floor and ceiling.
-
-**Expected result:** Each separate Space press changes the gravity direction once.
-
-**Actual result:** Complete after running the test: ____________________
-
-**Status:** ☐ Pass  ☐ Fail
-
-## Test 4 — Victory condition
-1. Play and avoid obstacles until the score reaches 20.
-2. Observe the end-of-round screen.
-
-**Expected result:** At 20 points, the game stops and displays the You Win message.
-
-**Actual result:** Complete after running the test: ____________________
-
-**Status:** ☐ Pass  ☐ Fail
-
-## Code check
-The keyboard handler in `index.html` checks `event.repeat` and returns before handling repeated Space keydown events. This is the code-level safeguard for the held-key issue.
-
-## Evidence to submit
-Attach screenshots from the actual browser test:
-- A screenshot showing the game during the held-Space test.
-- A screenshot showing the observed result after the held-Space test.
-- A screenshot of the Game Over or You Win screen, if included in the test evidence.
-
-Do not mark a test as passed until it has been run and the result has been observed.
+## Limitations
+This report is a source-code review plus a manual test plan, not proof of successful gameplay. Browser-only behavior, collision timing, the visual overlays, keyboard auto-repeat, and localStorage still need live testing. Add genuine screenshots to the `screenshots/` folder after performing the tests. Never use mock or generated screenshots as test evidence.
